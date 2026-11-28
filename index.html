@@ -1238,6 +1238,12 @@
     }
 
     .pn-thread { min-height: 120px; }
+
+    /* shorter windows: keep the closed page inside one screen */
+    @media (min-width: 961px) and (max-height: 820px) {
+      .workspace { padding: 1rem 4% 1rem; gap: 1rem 1.75rem; }
+      footer { padding: 0.7rem 4% 1rem; }
+    }
   </style>
 </head>
 <body>
@@ -1557,6 +1563,8 @@
       const anyAccordionOpen = Array.from(accordionCards).some(card => card.classList.contains('is-open'));
       const isTokenOpen = codexModule.classList.contains('is-open');
       document.body.classList.toggle('panel-active', anyAccordionOpen || isTokenOpen);
+      // back on the one-screen layout: return to the top so the masthead is not left under the bar
+      if (!anyAccordionOpen && !isTokenOpen) window.scrollTo({ top: 0 });
     }
 
     function setCardState(card, open) {
