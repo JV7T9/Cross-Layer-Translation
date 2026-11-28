@@ -2189,11 +2189,20 @@ toggleTokenBtn.addEventListener('click', () => {
     window.addEventListener('message', function (e) {
       if (e.origin !== 'https://giscus.app') return;
       var d = e.data && e.data.giscus;
-      if (!d || !('discussion' in d)) return;
-      var disc = d.discussion;
-      if (!disc) { meta.textContent = 'No notes yet. Be the first to write one.'; return; }
-      var n = disc.totalCommentCount;
-      meta.textContent = n === 1 ? '1 note in this topic' : n + ' notes in this topic';
+      if (!d) return;
+      if (d.error) {
+        meta.textContent = /not found/i.test(String(d.error))
+          ? 'No notes yet. Be the first to write one.'
+          : 'Notes are unavailable right now. Please try again later.';
+        return;
+      }
+      if (d.discussion) {
+        var n = d.discussion.totalCommentCount;
+        meta.textContent = n === 1 ? '1 note in this topic' : n + ' notes in this topic';
+      } else if (meta.textContent === 'Loading notes\u2026') {
+        // the comment box has rendered; there is no thread for this topic yet
+        meta.textContent = 'No notes yet. Be the first to write one.';
+      }
     });
   })();
   </script>
