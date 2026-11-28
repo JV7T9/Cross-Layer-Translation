@@ -1186,6 +1186,58 @@
 }
 
     
+
+    /* ---- Discussion & Peer Notes (Giscus) ---- */
+    .peer-notes { grid-column: 1 / -1; }
+    .peer-notes[hidden] { display: none; }
+
+    .pn-intro {
+      font-size: 1.02rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.9rem;
+    }
+
+    .pn-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .pn-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 0.45rem 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pn-pill:hover { color: var(--accent-pulse); border-color: var(--border-active); }
+
+    .pn-pill[aria-pressed="true"] {
+      color: var(--accent-pulse);
+      background: rgba(0, 240, 255, 0.08);
+      border-color: var(--border-active);
+    }
+
+    .pn-pill:focus-visible { outline: 2px solid var(--accent-pulse); outline-offset: 2px; }
+
+    .pn-meta {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+      min-height: 1.1em;
+    }
+
+    .pn-thread { min-height: 120px; }
   </style>
 </head>
 <body>
@@ -1459,6 +1511,32 @@
       </section>
 
     </div>
+
+
+      <!-- DISCUSSION & PEER NOTES -->
+      <section class="section-card accordion-card peer-notes" id="peer-notes" hidden>
+        <button class="section-header-btn accordion-trigger" type="button" aria-expanded="false">
+          <div>
+            <div class="section-num">Peer Notes</div>
+            <h2>Discussion &amp; Peer Notes</h2>
+          </div>
+          <span class="toggle-indicator">[ + ]</span>
+        </button>
+
+        <div class="accordion-body">
+          <div class="accordion-inner">
+            <p class="pn-intro">Leave a structured thought on the theory. Pick a topic, or choose All for general comments. You need a GitHub account to post; replies and reactions are supported.</p>
+            <div class="pn-pills" role="group" aria-label="Discussion topics">
+              <button type="button" class="pn-pill" aria-pressed="true" data-term="General discussion">All</button>
+              <button type="button" class="pn-pill" aria-pressed="false" data-term="Translator's Privilege">Translator&rsquo;s Privilege</button>
+              <button type="button" class="pn-pill" aria-pressed="false" data-term="Cost of Translation">Cost of Translation</button>
+              <button type="button" class="pn-pill" aria-pressed="false" data-term="Failed Translations">Failed Translations</button>
+            </div>
+            <div class="pn-meta" id="pnMeta" aria-live="polite"></div>
+            <div class="pn-thread" id="pnThread"></div>
+          </div>
+        </div>
+      </section>
 
   </main>
 
@@ -2045,6 +2123,79 @@ toggleTokenBtn.addEventListener('click', () => {
   requestAnimationFrame(step);
 })();
 
+  
+  // ---- Discussion & Peer Notes (Giscus) ----
+  // Fill repoId and categoryId from giscus.app. While either is empty, the panel stays hidden.
+  (function () {
+    var G = {
+      repo: 'JV7T9/Cross-Layer-Translation',
+      repoId: 'R_kgDOV_CcAw',
+      category: 'Peer Notes',
+      categoryId: 'DIC_kwDOV_CcA84DMMa5'
+    };
+    var section = document.getElementById('peer-notes');
+    if (!section || !G.repoId || !G.categoryId) return;
+    section.hidden = false;
+
+    var thread = document.getElementById('pnThread');
+    var meta = document.getElementById('pnMeta');
+    var pills = Array.prototype.slice.call(section.querySelectorAll('.pn-pill'));
+    var trigger = section.querySelector('.accordion-trigger');
+    var current = pills[0].getAttribute('data-term');
+    var mounted = false;
+
+    function frame() { return thread.querySelector('iframe.giscus-frame'); }
+
+    function mount(term) {
+      var s = document.createElement('script');
+      s.src = 'https://giscus.app/client.js';
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      var attrs = {
+        'data-repo': G.repo, 'data-repo-id': G.repoId,
+        'data-category': G.category, 'data-category-id': G.categoryId,
+        'data-mapping': 'specific', 'data-term': term, 'data-strict': '0',
+        'data-reactions-enabled': '1', 'data-emit-metadata': '1',
+        'data-input-position': 'top', 'data-theme': 'transparent_dark',
+        'data-lang': 'en', 'data-loading': 'lazy'
+      };
+      Object.keys(attrs).forEach(function (k) { s.setAttribute(k, attrs[k]); });
+      thread.appendChild(s);
+      mounted = true;
+      meta.textContent = 'Loading notes…';
+    }
+
+    function show(term) {
+      current = term;
+      pills.forEach(function (p) { p.setAttribute('aria-pressed', p.getAttribute('data-term') === term ? 'true' : 'false'); });
+      var f = frame();
+      if (f) {
+        meta.textContent = 'Loading notes…';
+        f.contentWindow.postMessage({ giscus: { setConfig: { term: term } } }, 'https://giscus.app');
+      } else if (!mounted) {
+        mount(term);
+      }
+    }
+
+    pills.forEach(function (p) {
+      p.addEventListener('click', function () { show(p.getAttribute('data-term')); });
+    });
+
+    // load the thread the first time the panel is opened
+    trigger.addEventListener('click', function () {
+      if (section.classList.contains('is-open') && !mounted) mount(current);
+    });
+
+    window.addEventListener('message', function (e) {
+      if (e.origin !== 'https://giscus.app') return;
+      var d = e.data && e.data.giscus;
+      if (!d || !('discussion' in d)) return;
+      var disc = d.discussion;
+      if (!disc) { meta.textContent = 'No notes yet. Be the first to write one.'; return; }
+      var n = disc.totalCommentCount;
+      meta.textContent = n === 1 ? '1 note in this topic' : n + ' notes in this topic';
+    });
+  })();
   </script>
 
 </body>
