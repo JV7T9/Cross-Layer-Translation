@@ -221,6 +221,11 @@
   margin: 0;
 }
 
+#mastheadTitle .word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
 #mastheadTitle .letter {
   display: inline-block;
   transition: color 0.25s ease, text-shadow 0.25s ease, filter 0.25s ease;
@@ -1042,8 +1047,13 @@
   .hero-eyebrow {
     font-size: 0.65rem;
     letter-spacing: 0.08em;
-    line-height: 1.45;
-    flex-wrap: wrap;
+    line-height: 1.5;
+    display: block;
+  }
+
+  .hero-eyebrow::before {
+    display: inline;
+    margin-right: 0.5rem;
   }
 
   h1 {
@@ -2002,17 +2012,23 @@ toggleTokenBtn.addEventListener('click', () => {
   const titleEl = document.getElementById('mastheadTitle');
   if (!masthead || !shimmer || !titleEl) return;
 
-  // Split title into individual letter spans (preserve spaces)
+  // Split title into individual letter spans, grouped by word so lines only break between words
   const originalText = titleEl.textContent;
   titleEl.textContent = '';
   const letters = [];
-  for (const char of originalText) {
-    const span = document.createElement('span');
-    span.className = 'letter';
-    span.textContent = char === ' ' ? '\u00A0' : char; // non-breaking space
-    titleEl.appendChild(span);
-    letters.push(span);
-  }
+  originalText.split(' ').forEach((word, wi, words) => {
+    const w = document.createElement('span');
+    w.className = 'word';
+    for (const char of word) {
+      const span = document.createElement('span');
+      span.className = 'letter';
+      span.textContent = char;
+      w.appendChild(span);
+      letters.push(span);
+    }
+    titleEl.appendChild(w);
+    if (wi < words.length - 1) titleEl.appendChild(document.createTextNode(' '));
+  });
 
   // Timing (slower overall)
   const PASS_MS = 3200;          // left → right shimmer duration
