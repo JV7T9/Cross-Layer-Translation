@@ -1238,6 +1238,31 @@
 
     .pn-pill:focus-visible { outline: 2px solid var(--accent-pulse); outline-offset: 2px; }
 
+    .pn-tone {
+      margin: 0 0 1rem;
+      padding: 1rem 1.15rem 0.9rem;
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--accent-pulse);
+      border-radius: 8px;
+      background: rgba(0, 240, 255, 0.035);
+    }
+    .pn-tone[hidden] { display: none; }
+    .pn-tone h3 {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      letter-spacing: 0.04em;
+      color: #f8fafc;
+      margin: 0 0 0.6rem;
+    }
+    .pn-tone p {
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      margin: 0 0 0.7rem;
+    }
+    .pn-tone p:last-child { margin-bottom: 0; color: var(--text-primary, #e2e8f0); }
+    .pn-tone em { color: #e0f7ff; }
+
     .pn-meta {
       font-family: var(--font-mono);
       font-size: 0.7rem;
@@ -1547,6 +1572,26 @@
               <button type="button" class="pn-pill" aria-pressed="false" data-term="Translator's Privilege">Translator&rsquo;s Privilege</button>
               <button type="button" class="pn-pill" aria-pressed="false" data-term="Cost of Translation">Cost of Translation</button>
               <button type="button" class="pn-pill" aria-pressed="false" data-term="Failed Translations">Failed Translations</button>
+            </div>
+            <div class="pn-tones">
+              <div class="pn-tone" data-for="Translator's Privilege" hidden>
+                <h3>Translator&rsquo;s Privilege</h3>
+                <p>The Boundary Invariant states that meaning survives only after substrate, representation, and mechanism have all changed. What it leaves implicit is that the <em>grammar</em> of that change is not neutral. Whoever&mdash;or whatever&mdash;defines the acceptable forms of rendering decides which portions of the origin are allowed to persist and which are discarded as noise.</p>
+                <p>In practice this grants structural power to the designer of the translation layer: the reward-model architect, the protocol author, the interface engineer, the policy encoder. Once the grammar is fixed, subsequent agents and institutions inherit its selectivity. Control over the translation grammar is therefore a form of meta-power&mdash;quieter than direct authority, yet capable of shaping the entire downstream possibility space.</p>
+                <p>This thread is for examining that privilege: who currently holds it, how it is legitimated, and whether it can be made legible without being abolished.</p>
+              </div>
+              <div class="pn-tone" data-for="Cost of Translation" hidden>
+                <h3>Cost of Translation</h3>
+                <p>Every crossing exacts a price. The invariant guarantees only that <em>some</em> causal force survives; it says nothing about the magnitude or character of what is lost. Ambiguity, tacit knowledge, conflicting values, and unmeasured context routinely fail to find native primitives on the receiving side and are therefore stripped away.</p>
+                <p>These losses are not side-effects. They are constitutive of the translation process. A system that treats them as temporary inefficiencies to be engineered away misunderstands the nature of the boundary. The cost is real, cumulative, and often invisible to the layers that inherit the surviving signal.</p>
+                <p>This thread is for mapping those costs&mdash;energetic, cognitive, institutional, moral&mdash;and for asking whether certain crossings have become too expensive relative to the meaning they preserve.</p>
+              </div>
+              <div class="pn-tone" data-for="Failed Translations" hidden>
+                <h3>Failed Translations</h3>
+                <p>A translation fails when the surviving signal is no longer capable of enacting the origin&rsquo;s direction, or when it actively inverts it. The receiving layer still executes something; the something is simply no longer continuous with the intent that crossed the threshold.</p>
+                <p>Failure modes include over-compression (reward signals that erase the original objective), category error (forcing continuous human judgment into discrete policy rules), and capture (when the intermediate translation layer begins optimising for its own persistence rather than fidelity). In extreme cases the boundary collapses: the proxy is mistaken for the territory, and the system loses the capacity to recognise that a translation has occurred at all.</p>
+                <p>This thread is for documenting concrete failures, distinguishing recoverable distortion from irreversible rupture, and testing whether the Boundary Invariant still holds when the surviving &ldquo;meaning&rdquo; has become actively misleading.</p>
+              </div>
             </div>
             <div class="pn-meta" id="pnMeta" aria-live="polite"></div>
             <div class="pn-thread" id="pnThread"></div>
@@ -2191,6 +2236,7 @@ toggleTokenBtn.addEventListener('click', () => {
 
     function show(term) {
       current = term;
+      Array.prototype.forEach.call(section.querySelectorAll('.pn-tone'), function (t) { t.hidden = t.getAttribute('data-for') !== term; });
       pills.forEach(function (p) { p.setAttribute('aria-pressed', p.getAttribute('data-term') === term ? 'true' : 'false'); });
       var f = frame();
       if (f) {
