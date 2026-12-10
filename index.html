@@ -80,10 +80,6 @@
         var(--bg-void);
       line-height: 1.65;
       overflow-x: hidden;
-      overflow-y: hidden;
-    }
-
-    body.panel-active {
       overflow-y: auto;
     }
 
@@ -96,14 +92,14 @@
       justify-content: space-between;
       align-items: center;
       padding: 0.85rem 4%;
-      background: rgba(5, 8, 15, 0.88);
+      background: rgba(5, 8, 15, 0.82);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-subtle);
       font-family: var(--font-mono);
       font-size: 0.76rem;
     }
 
-.topbar-brand a {
+    .topbar-brand a {
       color: var(--accent-cyan);
       text-decoration: none;
       letter-spacing: 0.08em;
@@ -131,54 +127,96 @@
       color: var(--accent-pulse);
     }
 
-    /* Main Workspace Grid */
-    .workspace {
-      max-width: 1380px;
-      margin: 0 auto;
-      padding: 1.5rem 4% 2.25rem;
-      display: grid;
-      grid-template-columns: minmax(360px, 1.02fr) minmax(400px, 1.18fr);
-      gap: 1.35rem 1.75rem;
-      align-items: start;
+    /* ============================================================
+       LANDING HERO WITH UNIVERSE CANVAS & CENTERED MASTHEAD
+       ============================================================ */
+    .landing-hero {
+      position: relative;
+      width: 100%;
+      min-height: calc(100vh - 48px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 4% 4.5rem;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-subtle);
+      background: radial-gradient(ellipse at 50% 45%, rgba(8, 22, 42, 0.55) 0%, rgba(5, 8, 15, 0.96) 75%);
     }
 
-/* Full-Width Top Masthead (Eyebrow + Main Title + Rotating Sphere) */
+    #universeCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Subtle radial vignette so center text pops cleanly over lightning */
+    .landing-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 50%, rgba(5, 8, 15, 0.15) 0%, rgba(5, 8, 15, 0.65) 100%);
+    }
+
+/* Centered Masthead Card — Translucent Glass so Lightning Shows Through */
     .masthead {
-      grid-column: 1 / -1;
       position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 920px;
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
       align-items: center;
-      gap: 1.5rem;
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      background: linear-gradient(135deg, rgba(11, 17, 29, 0.88), rgba(7, 14, 26, 0.76));
-      backdrop-filter: blur(16px);
-      padding: 1.45rem 1.85rem;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+      text-align: center;
+      gap: 1.35rem;
+      border: 1px solid rgba(0, 240, 255, 0.28);
+      border-radius: 22px;
+      background: linear-gradient(160deg, rgba(11, 17, 29, 0.34), rgba(5, 10, 20, 0.24));
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      padding: 2.75rem 2.5rem;
+      box-shadow:
+        0 24px 70px rgba(0, 0, 0, 0.55),
+        0 0 50px rgba(0, 240, 255, 0.08),
+        inset 0 0 24px rgba(56, 189, 248, 0.08);
       overflow: hidden;
     }
 
+    .hero-lead {
+      max-width: 640px;
+      margin-top: 0.85rem;
+      font-size: 1.15rem;
+      color: var(--text-primary);
+      text-shadow: 0 2px 14px rgba(5, 8, 15, 0.92);
+      line-height: 1.5;
+    }
+
     /* Soft traveling shimmer */
-    .masthead-shimmer {
+.masthead-shimmer {
       position: absolute;
       top: 0;
       bottom: 0;
-      width: 120px;
+      width: 140px;
       pointer-events: none;
       z-index: 1;
       opacity: 0;
       background: linear-gradient(
         90deg,
         transparent 0%,
-        rgba(0, 240, 255, 0.04) 20%,
-        rgba(0, 240, 255, 0.22) 45%,
-        rgba(255, 255, 255, 0.28) 50%,
-        rgba(0, 240, 255, 0.22) 55%,
-        rgba(0, 240, 255, 0.04) 80%,
+        rgba(0, 240, 255, 0.12) 20%,
+        rgba(0, 240, 255, 0.42) 45%,
+        rgba(255, 255, 255, 0.55) 50%,
+        rgba(0, 240, 255, 0.42) 55%,
+        rgba(0, 240, 255, 0.12) 80%,
         transparent 100%
       );
-      filter: blur(6px);
+      filter: blur(5px);
       mix-blend-mode: screen;
       will-change: transform, opacity, width;
     }
@@ -186,163 +224,72 @@
     .masthead-copy {
       position: relative;
       z-index: 2;
-      flex: 1 1 auto;
-      min-width: 0;
-    }
-
-
-.masthead-orb-3d {
-  position: relative;
-  z-index: 2;
-  width: 84px;
-  height: 84px;
-  border-radius: 50%;
-  flex-shrink: 0;
-  cursor: pointer;
-  border: 1px solid var(--border-active);
-  background: radial-gradient(circle at 35% 35%, rgba(0, 240, 255, 0.24), rgba(5, 8, 15, 0.94));
-  box-shadow: 0 0 34px rgba(0, 240, 255, 0.34), inset 0 0 16px rgba(0, 240, 255, 0.22);
-  transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
-}
-
-.masthead-orb-3d:hover {
-  border-color: var(--accent-pulse);
-  box-shadow: 0 0 44px rgba(0, 240, 255, 0.5), inset 0 0 20px rgba(0, 240, 255, 0.32);
-}
-
-.masthead-track {
-  position: relative;
-  padding-block: 4px;
-}
-
-#mastheadTitle {
-  position: relative;
-  z-index: 2;
-  margin: 0;
-}
-
-#mastheadTitle .word {
-  display: inline-block;
-  white-space: nowrap;
-}
-
-#mastheadTitle .letter {
-  display: inline-block;
-  transition: color 0.25s ease, text-shadow 0.25s ease, filter 0.25s ease;
-}
-
-#mastheadTitle .letter.is-lit {
-  color: #e0f7ff;
-  text-shadow:
-    0 0 8px rgba(0, 240, 255, 0.9),
-    0 0 18px rgba(0, 240, 255, 0.55),
-    0 0 32px rgba(56, 189, 248, 0.35);
-  filter: brightness(1.25);
-}
-
-.token-orb-3d {
-  position: relative;
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  flex-shrink: 0;
-  cursor: pointer;
-  border: 1px solid var(--border-active);
-  background: radial-gradient(circle at 35% 35%, rgba(0, 240, 255, 0.24), rgba(5, 8, 15, 0.94));
-  box-shadow: 0 0 24px rgba(0, 240, 255, 0.28), inset 0 0 12px rgba(0, 240, 255, 0.2);
-  transition: box-shadow 0.25s ease, border-color 0.25s ease;
-}
-
-.token-orb-3d:hover {
-  border-color: var(--accent-pulse);
-  box-shadow: 0 0 34px rgba(0, 240, 255, 0.45), inset 0 0 16px rgba(0, 240, 255, 0.28);
-}
-
-.token-orb-3d .orb-3d-glyph {
-  font-size: 1.45rem;
-}
-
-.token-orb-3d canvas {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  width: 100% !important;
-  height: 100% !important;
-  display: block;
-  border-radius: 50%;
-}
-
-@media (max-width: 960px) {
-  .token-orb-3d {
-    width: 46px;
-    height: 46px;
-  }
-
-  .token-orb-3d .orb-3d-glyph {
-    font-size: 1.25rem;
-  }
-}
-
-.orb-3d-glyph {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-  display: grid;
-  place-items: center;
-  font-family: var(--font-mono);
-  font-size: 2.25rem;
-  font-weight: 600;
-  color: var(--accent-pulse);
-  text-shadow: 0 0 14px rgba(0, 240, 255, 0.75);
-  pointer-events: none;
-  user-select: none;
-}
-
-.masthead-orb-3d canvas {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  width: 100% !important;
-  height: 100% !important;
-  display: block;
-  border-radius: 50%;
-}
-
-@media (max-width: 960px) {
-  .masthead-orb-3d {
-    width: 62px;
-    height: 62px;
-  }
-
-  .orb-3d-glyph {
-    font-size: 1.65rem;
-  }
-}
-
-.masthead {
-      padding: 1.15rem 1.25rem;
-      gap: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
     }
 
     .masthead-orb-3d {
-      width: 62px;
-      height: 62px;
+      position: relative;
+      z-index: 2;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      cursor: pointer;
+      border: 1px solid var(--border-active);
+      background: radial-gradient(circle at 35% 35%, rgba(0, 240, 255, 0.24), rgba(5, 8, 15, 0.94));
+      box-shadow: 0 0 38px rgba(0, 240, 255, 0.36), inset 0 0 18px rgba(0, 240, 255, 0.24);
+      transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
     }
 
-    .masthead-orb .orb-glyph {
-      font-size: 1.75rem;
+    .masthead-orb-3d:hover {
+      border-color: var(--accent-pulse);
+      transform: scale(1.04);
+      box-shadow: 0 0 50px rgba(0, 240, 255, 0.55), inset 0 0 22px rgba(0, 240, 255, 0.35);
+    }
+
+    .masthead-track {
+      position: relative;
+      padding-block: 4px;
+    }
+
+    #mastheadTitle {
+      position: relative;
+      z-index: 2;
+      margin: 0;
+    }
+
+    #mastheadTitle .word {
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    #mastheadTitle .letter {
+      display: inline-block;
+      transition: color 0.25s ease, text-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    #mastheadTitle .letter.is-lit {
+      color: #e0f7ff;
+      text-shadow:
+        0 0 8px rgba(0, 240, 255, 0.9),
+        0 0 18px rgba(0, 240, 255, 0.55),
+        0 0 32px rgba(56, 189, 248, 0.35);
+      filter: brightness(1.25);
     }
 
     .hero-eyebrow {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
-      letter-spacing: 0.14em;
+      font-size: 0.76rem;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
       color: var(--accent-cyan);
-      margin-bottom: 0.45rem;
-      display: flex;
+      margin-bottom: 0.65rem;
+      display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 0.55rem;
     }
 
@@ -353,11 +300,153 @@
 
     h1 {
       font-family: var(--font-display);
-      font-size: clamp(1.6rem, 3vw, 2.45rem);
+      font-size: clamp(1.85rem, 4vw, 3.05rem);
       font-weight: 700;
       letter-spacing: 0.04em;
-      line-height: 1.18;
+      line-height: 1.16;
       color: #f8fafc;
+      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.7);
+    }
+
+    .hero-lead {
+      max-width: 640px;
+      margin-top: 0.85rem;
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+/* Interactive Cross-Layer Threshold Button */
+    .cross-layer-btn {
+      position: relative;
+      z-index: 3;
+      margin-top: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #030712;
+      background: linear-gradient(135deg, var(--accent-pulse), var(--accent-cyan));
+      border: 1px solid #e0f7ff;
+      border-radius: 999px;
+      padding: 0.78rem 1.65rem;
+      cursor: pointer;
+      box-shadow:
+        0 0 24px rgba(0, 240, 255, 0.42),
+        0 0 54px rgba(56, 189, 248, 0.22);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+    }
+
+    .cross-layer-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      filter: brightness(1.1);
+      box-shadow:
+        0 0 34px rgba(0, 240, 255, 0.7),
+        0 0 70px rgba(0, 240, 255, 0.35);
+    }
+
+    .cross-layer-btn:active {
+      transform: scale(0.98);
+    }
+
+    .cross-layer-btn .glyph {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    /* Brief boundary-crossing pulse overlay on the hero */
+    .landing-hero.is-crossing::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 50%, rgba(0, 240, 255, 0.32), transparent 70%);
+      animation: boundaryFlash 0.65s ease-out forwards;
+    }
+
+    @keyframes boundaryFlash {
+      0% { opacity: 1; transform: scale(0.92); }
+      100% { opacity: 0; transform: scale(1.15); }
+    }
+
+    .scroll-cue:hover {
+      color: var(--accent-pulse);
+      border-color: var(--accent-pulse);
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.25);
+    }
+
+    /* Main Workspace Grid */
+    .workspace {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 2.25rem 4% 2.5rem;
+      display: grid;
+      grid-template-columns: minmax(360px, 1.02fr) minmax(400px, 1.18fr);
+      gap: 1.35rem 1.75rem;
+      align-items: start;
+    }
+
+    .token-orb-3d {
+      position: relative;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      cursor: pointer;
+      border: 1px solid var(--border-active);
+      background: radial-gradient(circle at 35% 35%, rgba(0, 240, 255, 0.24), rgba(5, 8, 15, 0.94));
+      box-shadow: 0 0 24px rgba(0, 240, 255, 0.28), inset 0 0 12px rgba(0, 240, 255, 0.2);
+      transition: box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .token-orb-3d:hover {
+      border-color: var(--accent-pulse);
+      box-shadow: 0 0 34px rgba(0, 240, 255, 0.45), inset 0 0 16px rgba(0, 240, 255, 0.28);
+    }
+
+    .token-orb-3d .orb-3d-glyph {
+      font-size: 1.45rem;
+    }
+
+    .token-orb-3d canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
+      border-radius: 50%;
+    }
+
+    .orb-3d-glyph {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 2.35rem;
+      font-weight: 600;
+      color: var(--accent-pulse);
+      text-shadow: 0 0 14px rgba(0, 240, 255, 0.75);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .masthead-orb-3d canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
+      border-radius: 50%;
     }
 
     /* Left & Right Columns */
@@ -472,39 +561,39 @@
       display: block;
     }
 
-.canvas-labels {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: end;
-  gap: 0.35rem;
-  padding: 0.55rem 0.75rem;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
+    .canvas-labels {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: end;
+      gap: 0.35rem;
+      padding: 0.55rem 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
 
-.canvas-labels span:first-child {
-  text-align: left;
-}
+    .canvas-labels span:first-child {
+      text-align: left;
+    }
 
-.canvas-labels span.center-tag {
-  color: var(--accent-pulse);
-  background: rgba(5, 8, 15, 0.88);
-  padding: 0.14rem 0.5rem;
-  border-radius: 4px;
-  border: 1px solid rgba(0, 240, 255, 0.32);
-  white-space: nowrap;
-  justify-self: center;
-}
+    .canvas-labels span.center-tag {
+      color: var(--accent-pulse);
+      background: rgba(5, 8, 15, 0.88);
+      padding: 0.14rem 0.5rem;
+      border-radius: 4px;
+      border: 1px solid rgba(0, 240, 255, 0.32);
+      white-space: nowrap;
+      justify-self: center;
+    }
 
-.canvas-labels span:last-child {
-  text-align: right;
-}
+    .canvas-labels span:last-child {
+      text-align: right;
+    }
 
     /* Abstract Box */
     .abstract-box {
@@ -561,26 +650,6 @@
       gap: 0.9rem;
     }
 
-    .glyph-orb {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-size: 1.6rem;
-      color: var(--accent-pulse);
-      background: radial-gradient(circle at 35% 35%, rgba(0, 240, 255, 0.25), rgba(5, 8, 15, 0.95));
-      border: 1px solid var(--accent-pulse);
-      box-shadow: 0 0 22px rgba(0, 240, 255, 0.25), inset 0 0 10px rgba(0, 240, 255, 0.2);
-      animation: pulseOrb 4s infinite ease-in-out;
-      flex-shrink: 0;
-    }
-
-    @keyframes pulseOrb {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(0, 240, 255, 0.22); }
-      50% { transform: scale(1.04); box-shadow: 0 0 32px rgba(0, 240, 255, 0.42); }
-    }
-
     .glyph-meta .tag {
       font-family: var(--font-mono);
       font-size: 0.66rem;
@@ -630,28 +699,28 @@
       box-shadow: 0 0 18px rgba(0, 240, 255, 0.4);
     }
 
-.token-open-btn {
-  margin-top: 10px;
-  margin-left: auto;
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 0.32rem 0.62rem;
-  border-radius: 6px;
-  border: 1px solid var(--border-subtle);
-  background: rgba(5, 8, 15, 0.7);
-  color: var(--accent-cyan);
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
+    .token-open-btn {
+      margin-top: 10px;
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.32rem 0.62rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(5, 8, 15, 0.7);
+      color: var(--accent-cyan);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
 
-.token-open-btn:hover,
-.codex-module.is-open .token-open-btn {
-  border-color: var(--accent-pulse);
-  color: var(--accent-pulse);
-  background: rgba(0, 240, 255, 0.1);
-}
+    .token-open-btn:hover,
+    .codex-module.is-open .token-open-btn {
+      border-color: var(--accent-pulse);
+      color: var(--accent-pulse);
+      background: rgba(0, 240, 255, 0.1);
+    }
 
     .codex-panel-body {
       display: grid;
@@ -712,18 +781,6 @@
       color: var(--accent-cyan);
     }
 
-    select {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      background: #060b14;
-      color: var(--text-primary);
-      border: 1px solid var(--border-active);
-      border-radius: 6px;
-      padding: 0.36rem 0.6rem;
-      outline: none;
-      cursor: pointer;
-    }
-
     .protocol-terminal {
       background: #03060c;
       border: 1px solid var(--border-subtle);
@@ -736,96 +793,95 @@
       white-space: pre-wrap;
     }
 
-.custom-select {
-  position: relative;
-  width: 100%;
-  max-width: 100%;
-}
+    .custom-select {
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+    }
 
-.custom-select-trigger {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.65rem;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  background: #060b14;
-  color: var(--text-primary);
-  border: 1px solid var(--border-active);
-  border-radius: 6px;
-  padding: 0.45rem 0.7rem;
-  cursor: pointer;
-  text-align: left;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-}
+    .custom-select-trigger {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      background: #060b14;
+      color: var(--text-primary);
+      border: 1px solid var(--border-active);
+      border-radius: 6px;
+      padding: 0.45rem 0.7rem;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
 
-.custom-select-trigger span:first-child {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
+    .custom-select-trigger span:first-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
 
-.custom-select-trigger .chevron {
-  color: var(--accent-pulse);
-  flex-shrink: 0;
-  transition: transform 0.25s ease;
-}
+    .custom-select-trigger .chevron {
+      color: var(--accent-pulse);
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+    }
 
-.custom-select.is-open .custom-select-trigger .chevron {
-  transform: rotate(180deg);
-}
+    .custom-select.is-open .custom-select-trigger .chevron {
+      transform: rotate(180deg);
+    }
 
-/* Collapses cleanly inside the card flow—never overflows the viewport */
-.custom-select-menu {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  margin-top: 0;
-  transition: grid-template-rows 0.25s ease, opacity 0.2s ease, margin-top 0.25s ease;
-}
+    .custom-select-menu {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-top: 0;
+      transition: grid-template-rows 0.25s ease, opacity 0.2s ease, margin-top 0.25s ease;
+    }
 
-.custom-select.is-open .custom-select-menu {
-  grid-template-rows: 1fr;
-  opacity: 1;
-  margin-top: 0.4rem;
-}
+    .custom-select.is-open .custom-select-menu {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 0.4rem;
+    }
 
-.custom-select-menu-inner {
-  overflow: hidden;
-  background: #040811;
-  border: 1px solid var(--border-subtle);
-  border-radius: 6px;
-  display: flex;
-  flex-direction: column;
-}
+    .custom-select-menu-inner {
+      overflow: hidden;
+      background: #040811;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+    }
 
-.custom-option {
-  width: 100%;
-  background: transparent;
-  border: none;
-  border-bottom: 1px solid rgba(56, 189, 248, 0.1);
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  line-height: 1.4;
-  padding: 0.5rem 0.7rem;
-  text-align: left;
-  white-space: normal;
-  word-break: break-word;
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
+    .custom-option {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.1);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      line-height: 1.4;
+      padding: 0.5rem 0.7rem;
+      text-align: left;
+      white-space: normal;
+      word-break: break-word;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
 
-.custom-option:last-child {
-  border-bottom: none;
-}
+    .custom-option:last-child {
+      border-bottom: none;
+    }
 
-.custom-option:hover,
-.custom-option.is-selected {
-  background: rgba(0, 240, 255, 0.1);
-  color: var(--accent-pulse);
-}
+    .custom-option:hover,
+    .custom-option.is-selected {
+      background: rgba(0, 240, 255, 0.1);
+      color: var(--accent-pulse);
+    }
 
     /* Right Panel: Compact Section Dropdown Cards */
     .right-panel-header {
@@ -1023,179 +1079,186 @@
       text-decoration: underline;
     }
 
-@media (max-width: 960px) {
-  body,
-  body.panel-active {
-    overflow-y: auto;
-  }
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: 1fr;
+        padding: 1.5rem 4% 2rem;
+        gap: 1rem;
+      }
 
-  .workspace {
-    grid-template-columns: 1fr;
-    padding: 1rem 4% 2rem;
-    gap: 1rem;
-  }
+      .topbar-links {
+        display: none;
+      }
 
-  .topbar-links {
-    display: none;
-  }
+      .landing-hero {
+        min-height: calc(100vh - 44px);
+        padding: 2rem 4% 4rem;
+      }
 
-  /* Masthead & Eyebrow on Tablet/Mobile */
-  .masthead {
-    padding: 1.15rem 1.25rem;
-  }
+      .masthead {
+        padding: 1.85rem 1.35rem;
+        gap: 1rem;
+      }
 
-  .hero-eyebrow {
-    font-size: 0.65rem;
-    letter-spacing: 0.08em;
-    line-height: 1.5;
-    display: block;
-  }
+      .masthead-orb-3d {
+        width: 72px;
+        height: 72px;
+      }
 
-  .hero-eyebrow::before {
-    display: inline;
-    margin-right: 0.5rem;
-  }
+      .orb-3d-glyph {
+        font-size: 1.85rem;
+      }
 
-  h1 {
-    font-size: clamp(1.25rem, 5.5vw, 1.75rem);
-    letter-spacing: 0.02em;
-    line-height: 1.22;
-    word-break: break-word;
-  }
+      .token-orb-3d {
+        width: 46px;
+        height: 46px;
+      }
 
-  /* Left Panel Subtitle & Action Buttons */
-  .law-card {
-    padding: 1.15rem 1.25rem;
-  }
+      .token-orb-3d .orb-3d-glyph {
+        font-size: 1.25rem;
+      }
 
-  .hero-subtitle {
-    font-size: 1rem;
-    line-height: 1.38;
-  }
+      .hero-eyebrow {
+        font-size: 0.65rem;
+        letter-spacing: 0.08em;
+        line-height: 1.5;
+        display: block;
+      }
 
-  .hero-clicker {
-    width: 100%;
-    justify-content: center;
-    white-space: nowrap;
-    font-size: 0.68rem;
-  }
+      .hero-eyebrow::before {
+        display: inline;
+        margin-right: 0.5rem;
+      }
 
-.canvas-labels {
-  font-size: 0.54rem;
-  letter-spacing: 0.04em;
-  padding: 0.45rem 0.55rem;
-}
+      h1 {
+        font-size: clamp(1.35rem, 6vw, 1.95rem);
+        letter-spacing: 0.02em;
+        line-height: 1.22;
+        word-break: break-word;
+      }
 
-.canvas-labels span.center-tag {
-  padding: 0.12rem 0.4rem;
-}
+      .hero-lead {
+        font-size: 1rem;
+      }
 
-  /* Token Tile Header & Action Row */
-  .codex-module {
-    padding: 1.1rem 1.25rem;
-  }
+      .law-card {
+        padding: 1.15rem 1.25rem;
+      }
 
-  .codex-header {
-    align-items: flex-start;
-  }
+      .hero-subtitle {
+        font-size: 1rem;
+        line-height: 1.38;
+      }
 
-  .glyph-identity {
-    gap: 0.75rem;
-  }
+      .hero-clicker {
+        width: 100%;
+        justify-content: center;
+        white-space: nowrap;
+        font-size: 0.68rem;
+      }
 
-  .glyph-orb {
-    width: 44px;
-    height: 44px;
-    font-size: 1.35rem;
-  }
+      .canvas-labels {
+        font-size: 0.54rem;
+        letter-spacing: 0.04em;
+        padding: 0.45rem 0.55rem;
+      }
 
-  .glyph-meta .tag {
-    font-size: 0.6rem;
-    letter-spacing: 0.07em;
-    line-height: 1.35;
-    display: block;
-  }
+      .canvas-labels span.center-tag {
+        padding: 0.12rem 0.4rem;
+      }
 
-  .glyph-meta h2 {
-    font-size: 0.98rem;
-    line-height: 1.25;
-  }
+      .codex-module {
+        padding: 1.1rem 1.25rem;
+      }
 
-  .glyph-meta p {
-    font-size: 0.86rem;
-    line-height: 1.35;
-  }
+      .codex-header {
+        align-items: flex-start;
+      }
 
-  .codex-actions {
-    width: 100%;
-    min-width: 0;
-    justify-content: space-between;
-  }
+      .glyph-identity {
+        gap: 0.75rem;
+      }
 
-  .arm-btn,
-  .token-open-btn {
-    white-space: nowrap;
-    font-size: 0.68rem;
-  }
+      .glyph-meta .tag {
+        font-size: 0.6rem;
+        letter-spacing: 0.07em;
+        line-height: 1.35;
+        display: block;
+      }
 
-  /* Right Panel Section Headers */
-  .right-panel-header {
-    font-size: 0.62rem;
-    letter-spacing: 0.08em;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-  }
+      .glyph-meta h2 {
+        font-size: 0.98rem;
+        line-height: 1.25;
+      }
 
-  .section-card {
-    padding: 0.85rem 1.1rem;
-  }
+      .glyph-meta p {
+        font-size: 0.86rem;
+        line-height: 1.35;
+      }
 
-  .section-num {
-    font-size: 0.62rem;
-  }
+      .codex-actions {
+        width: 100%;
+        min-width: 0;
+        justify-content: space-between;
+      }
 
-  .section-card h2 {
-    font-size: 0.96rem;
-    line-height: 1.25;
-  }
+      .arm-btn,
+      .token-open-btn {
+        white-space: nowrap;
+        font-size: 0.68rem;
+      }
 
-  .toggle-indicator {
-    white-space: nowrap;
-    font-size: 0.72rem;
-    padding: 0.2rem 0.45rem;
-  }
-}
+      .right-panel-header {
+        font-size: 0.62rem;
+        letter-spacing: 0.08em;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
 
-@media (max-width: 420px) {
-  .topbar {
-    padding: 0.7rem 3.5%;
-    font-size: 0.68rem;
-  }
+      .section-card {
+        padding: 0.85rem 1.1rem;
+      }
 
-  .topbar-brand {
-    gap: 0.4rem;
-    letter-spacing: 0.04em;
-  }
+      .section-num {
+        font-size: 0.62rem;
+      }
 
-  h1 {
-    font-size: 1.18rem;
-  }
+      .section-card h2 {
+        font-size: 0.96rem;
+        line-height: 1.25;
+      }
 
-  .section-card h2 {
-    font-size: 0.9rem;
-  }
-}
+      .toggle-indicator {
+        white-space: nowrap;
+        font-size: 0.72rem;
+        padding: 0.2rem 0.45rem;
+      }
 
+      .simulator-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
 
+    @media (max-width: 420px) {
+      .topbar {
+        padding: 0.7rem 3.5%;
+        font-size: 0.68rem;
+      }
 
-@media (max-width: 960px) {
-  .simulator-bar {
-    flex-direction: column;
-    align-items: stretch;
-  }
-}
+      .topbar-brand {
+        gap: 0.4rem;
+        letter-spacing: 0.04em;
+      }
 
-    
+      h1 {
+        font-size: 1.25rem;
+      }
+
+      .section-card h2 {
+        font-size: 0.9rem;
+      }
+    }
 
     /* ---- Discussion & Peer Notes (Giscus) ---- */
     .peer-notes { grid-column: 1 / -1; }
@@ -1273,17 +1336,11 @@
     }
 
     .pn-thread { min-height: 120px; }
-
-    /* shorter windows: keep the closed page inside one screen */
-    @media (min-width: 961px) and (max-height: 820px) {
-      .workspace { padding: 1rem 4% 1rem; gap: 1rem 1.75rem; }
-      footer { padding: 0.7rem 4% 1rem; }
-    }
   </style>
 </head>
 <body>
 
-<nav class="topbar">
+  <nav class="topbar">
     <div class="topbar-brand">
       <a href="https://jv7t9.github.io/human-ai-relations/" target="_blank" rel="noopener">← Mapping the Structural Stack</a>
     </div>
@@ -1297,19 +1354,13 @@
     </div>
   </nav>
 
-  <main class="workspace">
+  <!-- FULL-VIEWPORT LANDING HERO WITH UNIVERSE FIELD & LIGHTNING -->
+  <section class="landing-hero" id="top">
+    <canvas id="universeCanvas" aria-hidden="true"></canvas>
 
-<!-- FULL-WIDTH MASTHEAD: EYEBROW + MAIN HEADER + ROTATING GLYPH SPHERE -->
     <header class="masthead">
       <!-- Soft traveling shimmer -->
       <div class="masthead-shimmer" id="mastheadShimmer" aria-hidden="true"></div>
-
-      <div class="masthead-copy">
-        <div class="hero-eyebrow">A Continuation of Mapping the Structural Stack — Human-AI Relations</div>
-        <div class="masthead-track" id="mastheadTrack">
-          <h1 id="mastheadTitle">The Theory of Cross-Layer Translation</h1>
-        </div>
-      </div>
 
       <div
         class="masthead-orb-3d"
@@ -1321,7 +1372,25 @@
       >
         <span class="orb-3d-glyph" aria-hidden="true">†</span>
       </div>
+
+<div class="masthead-copy">
+        <div class="hero-eyebrow">A Continuation of Mapping the Structural Stack — Human-AI Relations</div>
+        <div class="masthead-track" id="mastheadTrack">
+          <h1 id="mastheadTitle">The Theory of Cross-Layer Translation</h1>
+        </div>
+        <p class="hero-lead">The governing law of motion across incompatible layers of reality—where substrate, representation, and mechanism transform, yet meaning survives.</p>
+
+        <button type="button" class="cross-layer-btn" id="crossLayerNowBtn">
+          <span class="glyph" aria-hidden="true">†</span>
+          <span>Cross-Layer Now</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
     </header>
+
+  </section>
+
+  <main class="workspace" id="workspace">
 
     <!-- LEFT PANEL: SUBTITLE + ABSTRACT OPENER & TOKEN TILE -->
     <div class="left-panel">
@@ -1356,7 +1425,7 @@
         </div>
       </section>
 
-<!-- TOKEN TILE (STARTS COLLAPSED UP TO ARM + OPEN BUTTONS) -->
+      <!-- TOKEN TILE (STARTS COLLAPSED UP TO ARM + OPEN BUTTONS) -->
       <section class="codex-module is-collapsed" id="codex-glyph">
         <div class="codex-header">
           <div class="glyph-identity">
@@ -1396,41 +1465,41 @@
               </div>
             </div>
 
-<div class="simulator-bar">
-  <label id="crossingLabel">Invocation Protocol // Boundary Trace:</label>
-  <div class="custom-select" id="customCrossingSelect">
-    <button
-      type="button"
-      class="custom-select-trigger"
-      id="crossingTrigger"
-      aria-haspopup="listbox"
-      aria-expanded="false"
-      aria-labelledby="crossingLabel crossingTriggerText"
-    >
-      <span id="crossingTriggerText">Canonical Protocol Template</span>
-      <span class="chevron">▾</span>
-    </button>
+            <div class="simulator-bar">
+              <label id="crossingLabel">Invocation Protocol // Boundary Trace:</label>
+              <div class="custom-select" id="customCrossingSelect">
+                <button
+                  type="button"
+                  class="custom-select-trigger"
+                  id="crossingTrigger"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  aria-labelledby="crossingLabel crossingTriggerText"
+                >
+                  <span id="crossingTriggerText">Canonical Protocol Template</span>
+                  <span class="chevron">▾</span>
+                </button>
 
-<div class="custom-select-menu" id="crossingMenu" role="listbox">
-        <div class="custom-select-menu-inner">
-          <button type="button" class="custom-option is-selected" data-value="template" role="option">
-            Canonical Protocol Template
-          </button>
-          <button type="button" class="custom-option" data-value="human-agent" role="option">
-            Human Objectives → Agent Systems
-          </button>
-          <button type="button" class="custom-option" data-value="compute-physical" role="option">
-            Compute &amp; Transport → Physical Infrastructure
-          </button>
-          <button type="button" class="custom-option" data-value="interface-mind" role="option">
-            Interface &amp; Text → Reader's Mind
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
+                <div class="custom-select-menu" id="crossingMenu" role="listbox">
+                  <div class="custom-select-menu-inner">
+                    <button type="button" class="custom-option is-selected" data-value="template" role="option">
+                      Canonical Protocol Template
+                    </button>
+                    <button type="button" class="custom-option" data-value="human-agent" role="option">
+                      Human Objectives → Agent Systems
+                    </button>
+                    <button type="button" class="custom-option" data-value="compute-physical" role="option">
+                      Compute &amp; Transport → Physical Infrastructure
+                    </button>
+                    <button type="button" class="custom-option" data-value="interface-mind" role="option">
+                      Interface &amp; Text → Reader's Mind
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-  <div class="protocol-terminal" id="protocolOutput"></div>
+            <div class="protocol-terminal" id="protocolOutput"></div>
           </div>
         </div>
       </section>
@@ -1553,55 +1622,54 @@
 
     </div>
 
-
-      <!-- DISCUSSION & PEER NOTES -->
-      <section class="section-card accordion-card peer-notes" id="peer-notes" hidden>
-        <button class="section-header-btn accordion-trigger" type="button" aria-expanded="false">
-          <div>
-            <div class="section-num">Peer Notes</div>
-            <h2>Discussion &amp; Peer Notes</h2>
-          </div>
-          <span class="toggle-indicator">[ + ]</span>
-        </button>
-
-        <div class="accordion-body">
-          <div class="accordion-inner">
-            <p class="pn-intro">Leave a structured thought on the theory. Pick a topic, or choose All for general comments. You need a GitHub account to post; replies and reactions are supported.</p>
-            <div class="pn-pills" role="group" aria-label="Discussion topics">
-              <button type="button" class="pn-pill" aria-pressed="true" data-term="General discussion">All</button>
-              <button type="button" class="pn-pill" aria-pressed="false" data-term="Translator's Privilege">Translator&rsquo;s Privilege</button>
-              <button type="button" class="pn-pill" aria-pressed="false" data-term="Cost of Translation">Cost of Translation</button>
-              <button type="button" class="pn-pill" aria-pressed="false" data-term="Failed Translations">Failed Translations</button>
-            </div>
-            <div class="pn-tones">
-              <div class="pn-tone" data-for="Translator's Privilege" hidden>
-                <h3>Translator&rsquo;s Privilege</h3>
-                <p>The Boundary Invariant states that meaning survives only after substrate, representation, and mechanism have all changed. What it leaves implicit is that the <em>grammar</em> of that change is not neutral. Whoever&mdash;or whatever&mdash;defines the acceptable forms of rendering decides which portions of the origin are allowed to persist and which are discarded as noise.</p>
-                <p>In practice this grants structural power to the designer of the translation layer: the reward-model architect, the protocol author, the interface engineer, the policy encoder. Once the grammar is fixed, subsequent agents and institutions inherit its selectivity. Control over the translation grammar is therefore a form of meta-power&mdash;quieter than direct authority, yet capable of shaping the entire downstream possibility space.</p>
-                <p>This thread is for examining that privilege: who currently holds it, how it is legitimated, and whether it can be made legible without being abolished.</p>
-              </div>
-              <div class="pn-tone" data-for="Cost of Translation" hidden>
-                <h3>Cost of Translation</h3>
-                <p>Every crossing exacts a price. The invariant guarantees only that <em>some</em> causal force survives; it says nothing about the magnitude or character of what is lost. Ambiguity, tacit knowledge, conflicting values, and unmeasured context routinely fail to find native primitives on the receiving side and are therefore stripped away.</p>
-                <p>These losses are not side-effects. They are constitutive of the translation process. A system that treats them as temporary inefficiencies to be engineered away misunderstands the nature of the boundary. The cost is real, cumulative, and often invisible to the layers that inherit the surviving signal.</p>
-                <p>This thread is for mapping those costs&mdash;energetic, cognitive, institutional, moral&mdash;and for asking whether certain crossings have become too expensive relative to the meaning they preserve.</p>
-              </div>
-              <div class="pn-tone" data-for="Failed Translations" hidden>
-                <h3>Failed Translations</h3>
-                <p>A translation fails when the surviving signal is no longer capable of enacting the origin&rsquo;s direction, or when it actively inverts it. The receiving layer still executes something; the something is simply no longer continuous with the intent that crossed the threshold.</p>
-                <p>Failure modes include over-compression (reward signals that erase the original objective), category error (forcing continuous human judgment into discrete policy rules), and capture (when the intermediate translation layer begins optimising for its own persistence rather than fidelity). In extreme cases the boundary collapses: the proxy is mistaken for the territory, and the system loses the capacity to recognise that a translation has occurred at all.</p>
-                <p>This thread is for documenting concrete failures, distinguishing recoverable distortion from irreversible rupture, and testing whether the Boundary Invariant still holds when the surviving &ldquo;meaning&rdquo; has become actively misleading.</p>
-              </div>
-            </div>
-            <div class="pn-meta" id="pnMeta" aria-live="polite"></div>
-            <div class="pn-thread" id="pnThread"></div>
-          </div>
+    <!-- DISCUSSION & PEER NOTES -->
+    <section class="section-card accordion-card peer-notes" id="peer-notes" hidden>
+      <button class="section-header-btn accordion-trigger" type="button" aria-expanded="false">
+        <div>
+          <div class="section-num">Peer Notes</div>
+          <h2>Discussion &amp; Peer Notes</h2>
         </div>
-      </section>
+        <span class="toggle-indicator">[ + ]</span>
+      </button>
+
+      <div class="accordion-body">
+        <div class="accordion-inner">
+          <p class="pn-intro">Leave a structured thought on the theory. Pick a topic, or choose All for general comments. You need a GitHub account to post; replies and reactions are supported.</p>
+          <div class="pn-pills" role="group" aria-label="Discussion topics">
+            <button type="button" class="pn-pill" aria-pressed="true" data-term="General discussion">All</button>
+            <button type="button" class="pn-pill" aria-pressed="false" data-term="Translator's Privilege">Translator&rsquo;s Privilege</button>
+            <button type="button" class="pn-pill" aria-pressed="false" data-term="Cost of Translation">Cost of Translation</button>
+            <button type="button" class="pn-pill" aria-pressed="false" data-term="Failed Translations">Failed Translations</button>
+          </div>
+          <div class="pn-tones">
+            <div class="pn-tone" data-for="Translator's Privilege" hidden>
+              <h3>Translator&rsquo;s Privilege</h3>
+              <p>The Boundary Invariant states that meaning survives only after substrate, representation, and mechanism have all changed. What it leaves implicit is that the <em>grammar</em> of that change is not neutral. Whoever&mdash;or whatever&mdash;defines the acceptable forms of rendering decides which portions of the origin are allowed to persist and which are discarded as noise.</p>
+              <p>In practice this grants structural power to the designer of the translation layer: the reward-model architect, the protocol author, the interface engineer, the policy encoder. Once the grammar is fixed, subsequent agents and institutions inherit its selectivity. Control over the translation grammar is therefore a form of meta-power&mdash;quieter than direct authority, yet capable of shaping the entire downstream possibility space.</p>
+              <p>This thread is for examining that privilege: who currently holds it, how it is legitimated, and whether it can be made legible without being abolished.</p>
+            </div>
+            <div class="pn-tone" data-for="Cost of Translation" hidden>
+              <h3>Cost of Translation</h3>
+              <p>Every crossing exacts a price. The invariant guarantees only that <em>some</em> causal force survives; it says nothing about the magnitude or character of what is lost. Ambiguity, tacit knowledge, conflicting values, and unmeasured context routinely fail to find native primitives on the receiving side and are therefore stripped away.</p>
+              <p>These losses are not side-effects. They are constitutive of the translation process. A system that treats them as temporary inefficiencies to be engineered away misunderstands the nature of the boundary. The cost is real, cumulative, and often invisible to the layers that inherit the surviving signal.</p>
+              <p>This thread is for mapping those costs&mdash;energetic, cognitive, institutional, moral&mdash;and for asking whether certain crossings have become too expensive relative to the meaning they preserve.</p>
+            </div>
+            <div class="pn-tone" data-for="Failed Translations" hidden>
+              <h3>Failed Translations</h3>
+              <p>A translation fails when the surviving signal is no longer capable of enacting the origin&rsquo;s direction, or when it actively inverts it. The receiving layer still executes something; the something is simply no longer continuous with the intent that crossed the threshold.</p>
+              <p>Failure modes include over-compression (reward signals that erase the original objective), category error (forcing continuous human judgment into discrete policy rules), and capture (when the intermediate translation layer begins optimising for its own persistence rather than fidelity). In extreme cases the boundary collapses: the proxy is mistaken for the territory, and the system loses the capacity to recognise that a translation has occurred at all.</p>
+              <p>This thread is for documenting concrete failures, distinguishing recoverable distortion from irreversible rupture, and testing whether the Boundary Invariant still holds when the surviving &ldquo;meaning&rdquo; has become actively misleading.</p>
+            </div>
+          </div>
+          <div class="pn-meta" id="pnMeta" aria-live="polite"></div>
+          <div class="pn-thread" id="pnThread"></div>
+        </div>
+      </div>
+    </section>
 
   </main>
 
-<footer>
+  <footer>
     <span>Text © 2026 JV7T9, CC BY 4.0. Code released under the MIT License.</span>
     <div>
       <a href="https://jv-projects.tfmsupport.workers.dev/" target="_blank" rel="noopener">UXinOPSIntel Portal</a>
@@ -1610,17 +1678,300 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
+    /* ============================================================
+       1. UNIVERSE STAR-NODES & MULTI-LAYER LIGHTNING ENGINE
+       ============================================================ */
+    (function initUniverseHero() {
+      const uCanvas = document.getElementById('universeCanvas');
+      if (!uCanvas) return;
+      const uCtx = uCanvas.getContext('2d');
+
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+
+      const LAYERS = [
+        { count: 85, sizeMin: 0.7, sizeMax: 1.4, speed: 0.04, linkDist: 75, alphaBase: 0.38 },
+        { count: 55, sizeMin: 1.2, sizeMax: 2.2, speed: 0.09, linkDist: 105, alphaBase: 0.62 },
+        { count: 28, sizeMin: 1.8, sizeMax: 3.1, speed: 0.16, linkDist: 135, alphaBase: 0.88 }
+      ];
+
+      let starNodes = [];
+      let lightningBolts = [];
+      let nextStrikeTime = performance.now() + 900;
+
+      function resizeUniverse() {
+        const rect = uCanvas.getBoundingClientRect();
+        width = rect.width || window.innerWidth;
+        height = rect.height || window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        uCanvas.width = width * dpr;
+        uCanvas.height = height * dpr;
+        uCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function buildStarNodes() {
+        starNodes = [];
+        LAYERS.forEach((cfg, layerIdx) => {
+          for (let i = 0; i < cfg.count; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            starNodes.push({
+              layer: layerIdx,
+              x: Math.random() * width,
+              y: Math.random() * height,
+              vx: Math.cos(angle) * cfg.speed,
+              vy: Math.sin(angle) * cfg.speed,
+              r: cfg.sizeMin + Math.random() * (cfg.sizeMax - cfg.sizeMin),
+              twinklePhase: Math.random() * Math.PI * 2,
+              twinkleSpeed: 0.015 + Math.random() * 0.035,
+              alphaBase: cfg.alphaBase,
+              charge: 0
+            });
+          }
+        });
+      }
+
+      function createBoltSegments(x1, y1, x2, y2, displace, depth = 0) {
+        if (displace < 4 || depth > 5) {
+          return [{ x1, y1, x2, y2 }];
+        }
+        const midX = (x1 + x2) * 0.5 + (Math.random() - 0.5) * displace;
+        const midY = (y1 + y2) * 0.5 + (Math.random() - 0.5) * displace;
+        return [
+          ...createBoltSegments(x1, y1, midX, midY, displace * 0.52, depth + 1),
+          ...createBoltSegments(midX, midY, x2, y2, displace * 0.52, depth + 1)
+        ];
+      }
+
+      function spawnLightning(now, options = {}) {
+        const { superBolt = false, throughOrb = false } = options;
+        const layer = superBolt ? 2 : Math.floor(Math.random() * 3);
+        const duration = superBolt
+          ? 750 + Math.random() * 250
+          : 260 + Math.random() * 680;
+
+        const leftToRight = Math.random() > 0.5;
+        const startX = leftToRight ? -20 : width + 20;
+        const endX = leftToRight ? width + 20 : -20;
+        const startY = height * (0.12 + Math.random() * 0.76);
+        const endY = height * (0.12 + Math.random() * 0.76);
+
+        const displace = superBolt ? 105 : (layer === 0 ? 55 : layer === 1 ? 85 : 115);
+
+        let mainSegments;
+        if (throughOrb) {
+          const orbEl = document.getElementById('mastheadOrb3D');
+          const heroRect = uCanvas.getBoundingClientRect();
+          const orbRect = orbEl ? orbEl.getBoundingClientRect() : null;
+          const midX = orbRect
+            ? (orbRect.left - heroRect.left) + orbRect.width * 0.5
+            : width * 0.5;
+          const midY = orbRect
+            ? (orbRect.top - heroRect.top) + orbRect.height * 0.5
+            : height * 0.35;
+
+          mainSegments = [
+            ...createBoltSegments(startX, startY, midX, midY, displace * 0.65),
+            ...createBoltSegments(midX, midY, endX, endY, displace * 0.65)
+          ];
+        } else {
+          mainSegments = createBoltSegments(startX, startY, endX, endY, displace);
+        }
+
+        const branches = [];
+        const branchCount = superBolt
+          ? 3 + Math.floor(Math.random() * 2)
+          : 1 + Math.floor(Math.random() * 3);
+
+        for (let b = 0; b < branchCount; b++) {
+          const anchor = mainSegments[Math.floor(Math.random() * mainSegments.length)];
+          if (anchor) {
+            const bx = anchor.x1 + (Math.random() - 0.5) * (superBolt ? 320 : 240);
+            const by = anchor.y1 + (Math.random() - 0.5) * (superBolt ? 260 : 200);
+            branches.push(...createBoltSegments(anchor.x1, anchor.y1, bx, by, displace * 0.45, 2));
+          }
+        }
+
+        const hitRadiusSq = superBolt ? 11000 : 5200;
+        starNodes.forEach(node => {
+          if (!superBolt && node.layer !== layer) return;
+          for (let i = 0; i < mainSegments.length; i += 3) {
+            const seg = mainSegments[i];
+            const dx = node.x - seg.x1;
+            const dy = node.y - seg.y1;
+            if (dx * dx + dy * dy < hitRadiusSq) {
+              node.charge = 1.0;
+              break;
+            }
+          }
+        });
+
+        lightningBolts.push({
+          layer,
+          superBolt,
+          startTime: now,
+          duration,
+          mainSegments,
+          branches,
+          flickerSeed: Math.random() * 100
+        });
+      }
+
+      function renderUniverse(now) {
+        uCtx.clearRect(0, 0, width, height);
+
+        if (now >= nextStrikeTime) {
+          spawnLightning(now);
+          if (Math.random() < 0.28) {
+            setTimeout(() => spawnLightning(performance.now()), 90 + Math.random() * 180);
+          }
+          nextStrikeTime = now + 750 + Math.random() * 2650;
+        }
+
+        for (let layerIdx = 0; layerIdx < 3; layerIdx++) {
+          const cfg = LAYERS[layerIdx];
+          const layerNodes = starNodes.filter(n => n.layer === layerIdx);
+
+          uCtx.lineWidth = layerIdx === 2 ? 0.85 : 0.55;
+          for (let i = 0; i < layerNodes.length; i++) {
+            const a = layerNodes[i];
+            a.x += a.vx;
+            a.y += a.vy;
+            if (a.x < -20) a.x = width + 20;
+            if (a.x > width + 20) a.x = -20;
+            if (a.y < -20) a.y = height + 20;
+            if (a.y > height + 20) a.y = -20;
+
+            a.twinklePhase += a.twinkleSpeed;
+            if (a.charge > 0) a.charge = Math.max(0, a.charge - 0.025);
+
+            for (let j = i + 1; j < layerNodes.length; j++) {
+              const b = layerNodes[j];
+              const dx = a.x - b.x;
+              const dy = a.y - b.y;
+              const distSq = dx * dx + dy * dy;
+              const maxDistSq = cfg.linkDist * cfg.linkDist;
+
+              if (distSq < maxDistSq) {
+                const ratio = 1 - Math.sqrt(distSq) / cfg.linkDist;
+                const boost = Math.max(a.charge, b.charge) * 0.35;
+                uCtx.strokeStyle = `rgba(56, 189, 248, ${(ratio * 0.14 + boost).toFixed(3)})`;
+                uCtx.beginPath();
+                uCtx.moveTo(a.x, a.y);
+                uCtx.lineTo(b.x, b.y);
+                uCtx.stroke();
+              }
+            }
+          }
+
+          layerNodes.forEach(node => {
+            const twinkle = 0.5 + 0.5 * Math.sin(node.twinklePhase);
+            const alpha = Math.min(1, node.alphaBase * (0.45 + 0.55 * twinkle) + node.charge * 0.6);
+            const radius = node.r * (0.85 + 0.25 * twinkle + node.charge * 0.65);
+
+            if (radius > 1.3 || node.charge > 0.1) {
+              const glow = uCtx.createRadialGradient(node.x, node.y, 0, node.x, node.y, radius * 3.8);
+              glow.addColorStop(0, `rgba(0, 240, 255, ${(alpha * 0.55).toFixed(3)})`);
+              glow.addColorStop(1, 'rgba(0, 240, 255, 0)');
+              uCtx.fillStyle = glow;
+              uCtx.beginPath();
+              uCtx.arc(node.x, node.y, radius * 3.8, 0, Math.PI * 2);
+              uCtx.fill();
+            }
+
+            uCtx.fillStyle = node.charge > 0.2
+              ? `rgba(224, 247, 255, ${alpha.toFixed(3)})`
+              : `rgba(186, 230, 253, ${alpha.toFixed(3)})`;
+            uCtx.beginPath();
+            uCtx.arc(node.x, node.y, radius, 0, Math.PI * 2);
+            uCtx.fill();
+          });
+
+          for (let bIdx = lightningBolts.length - 1; bIdx >= 0; bIdx--) {
+            const bolt = lightningBolts[bIdx];
+            if (bolt.layer !== layerIdx) continue;
+
+            const elapsed = now - bolt.startTime;
+            if (elapsed >= bolt.duration) {
+              lightningBolts.splice(bIdx, 1);
+              continue;
+            }
+
+            const progress = elapsed / bolt.duration;
+            const revealRatio = Math.min(1, progress / 0.24);
+            const fade = progress < 0.24 ? 1 : 1 - ((progress - 0.24) / 0.76);
+            const strobe = 0.72 + 0.28 * Math.sin(elapsed * 0.08 + bolt.flickerSeed);
+            const layerScale = layerIdx === 0 ? 0.35 : layerIdx === 1 ? 0.68 : 1.0;
+            const alpha = Math.max(0, fade * strobe * layerScale);
+
+            const visibleCount = Math.ceil(bolt.mainSegments.length * revealRatio);
+
+            uCtx.save();
+            uCtx.lineCap = 'round';
+            uCtx.lineJoin = 'round';
+
+            uCtx.shadowColor = '#00f0ff';
+            uCtx.shadowBlur = bolt.superBolt ? 32 : (layerIdx === 2 ? 18 : layerIdx === 1 ? 12 : 6);
+            uCtx.strokeStyle = `rgba(0, 240, 255, ${(alpha * (bolt.superBolt ? 0.9 : 0.65)).toFixed(3)})`;
+            uCtx.lineWidth = bolt.superBolt ? 6.8 : (layerIdx === 2 ? 3.2 : layerIdx === 1 ? 2.1 : 1.2);
+
+            uCtx.beginPath();
+            for (let s = 0; s < visibleCount; s++) {
+              const seg = bolt.mainSegments[s];
+              if (s === 0) uCtx.moveTo(seg.x1, seg.y1);
+              uCtx.lineTo(seg.x2, seg.y2);
+            }
+            uCtx.stroke();
+
+            uCtx.shadowBlur = 0;
+            uCtx.strokeStyle = `rgba(240, 252, 255, ${(alpha * 0.98).toFixed(3)})`;
+            uCtx.lineWidth = bolt.superBolt ? 2.6 : (layerIdx === 2 ? 1.25 : layerIdx === 1 ? 0.85 : 0.5);
+            uCtx.stroke();
+
+            if (revealRatio > 0.45 && bolt.branches.length) {
+              uCtx.strokeStyle = `rgba(56, 189, 248, ${(alpha * 0.55).toFixed(3)})`;
+              uCtx.lineWidth = bolt.superBolt ? 1.8 : (layerIdx === 2 ? 1.1 : 0.65);
+              uCtx.beginPath();
+              bolt.branches.forEach(br => {
+                uCtx.moveTo(br.x1, br.y1);
+                uCtx.lineTo(br.x2, br.y2);
+              });
+              uCtx.stroke();
+            }
+
+            uCtx.restore();
+          }
+        }
+
+        requestAnimationFrame(renderUniverse);
+      }
+
+      window.triggerUniverseSurge = () => {
+        const t = performance.now();
+        spawnLightning(t);
+        spawnLightning(t);
+      };
+
+      window.triggerOrbLightningPulse = () => {
+        const t = performance.now();
+        spawnLightning(t, { superBolt: true, throughOrb: true });
+      };
+
+      resizeUniverse();
+      buildStarNodes();
+      window.addEventListener('resize', () => {
+        resizeUniverse();
+        buildStarNodes();
+      });
+      requestAnimationFrame(renderUniverse);
+    })();
+
+    /* ============================================================
+       2. ACCORDIONS, BOUNDARY CANVAS & PROTOCOL TRACES
+       ============================================================ */
     const accordionCards = document.querySelectorAll('.accordion-card');
     const codexModule = document.getElementById('codex-glyph');
     const toggleTokenBtn = document.getElementById('toggleTokenBtn');
-
-    function syncBodyScrollLock() {
-      const anyAccordionOpen = Array.from(accordionCards).some(card => card.classList.contains('is-open'));
-      const isTokenOpen = codexModule.classList.contains('is-open');
-      document.body.classList.toggle('panel-active', anyAccordionOpen || isTokenOpen);
-      // back on the one-screen layout: return to the top so the masthead is not left under the bar
-      if (!anyAccordionOpen && !isTokenOpen) window.scrollTo({ top: 0 });
-    }
 
     function setCardState(card, open) {
       const trigger = card.querySelector('.accordion-trigger');
@@ -1642,7 +1993,6 @@
         const indicator = card.querySelector('.toggle-indicator');
         if (indicator) indicator.textContent = open ? '[ − ]' : '[ + ]';
       }
-      syncBodyScrollLock();
     }
 
     function toggleAccordion(targetCard) {
@@ -1673,13 +2023,12 @@
       });
     });
 
-function setTokenOpenState(open) {
-  codexModule.classList.toggle('is-open', open);
-  codexModule.classList.toggle('is-collapsed', !open);
-  toggleTokenBtn.setAttribute('aria-expanded', String(open));
-  toggleTokenBtn.textContent = open ? '[ − ]' : '[ + ]';
-  syncBodyScrollLock();
-}
+    function setTokenOpenState(open) {
+      codexModule.classList.toggle('is-open', open);
+      codexModule.classList.toggle('is-collapsed', !open);
+      toggleTokenBtn.setAttribute('aria-expanded', String(open));
+      toggleTokenBtn.textContent = open ? '[ − ]' : '[ + ]';
+    }
 
     toggleTokenBtn.addEventListener('click', () => {
       const isCurrentlyOpen = codexModule.classList.contains('is-open');
@@ -1690,7 +2039,6 @@ function setTokenOpenState(open) {
       setTokenOpenState(true);
     });
 
-    // Live Boundary Metamorphosis Canvas
     const canvas = document.getElementById('boundaryCanvas');
     const ctx = canvas.getContext('2d');
     let particles = [];
@@ -1800,7 +2148,6 @@ function setTokenOpenState(open) {
     initParticles();
     animate();
 
-    // Interactive Protocol Traces & Arming
     const traces = {
       template: `[† GLYPHTEK SYSTEMS — PROTOCOL: CROSS-LAYER TRANSLATION]
 
@@ -1857,7 +2204,7 @@ Determine:
 - What emerges? -> A new perceptual lens through which the reader interprets systems in real time.`
     };
 
-let currentTraceKey = 'template';
+    let currentTraceKey = 'template';
     const customSelect = document.getElementById('customCrossingSelect');
     const crossingTrigger = document.getElementById('crossingTrigger');
     const crossingTriggerText = document.getElementById('crossingTriggerText');
@@ -1900,9 +2247,10 @@ let currentTraceKey = 'template';
       }
     });
 
-
-// 5. Three.js Masthead 3D Glyph Sphere
-function createMistOrb(containerId, { size = 84, turns = 3, duration = 1650 } = {}) {
+    /* ============================================================
+       3. THREE.JS 3D GLYPHIC SPHERES & CROSS-LAYER BUTTON
+       ============================================================ */
+    function createMistOrb(containerId, { size = 92, turns = 3, duration = 1650 } = {}) {
       const container = document.getElementById(containerId);
       if (!container || typeof THREE === 'undefined') {
         return { triggerSpin() {}, update() {}, resize() {} };
@@ -2031,13 +2379,44 @@ function createMistOrb(containerId, { size = 84, turns = 3, duration = 1650 } = 
       return { triggerSpin, update, resize };
     }
 
-    const mastheadOrb = createMistOrb('mastheadOrb3D', { size: 84, turns: 3, duration: 1650 });
+    const mastheadOrb = createMistOrb('mastheadOrb3D', { size: 92, turns: 3, duration: 1650 });
     const tokenOrb = createMistOrb('tokenOrb3D', { size: 54, turns: 2, duration: 1350 });
-toggleTokenBtn.addEventListener('click', () => {
+
+    const mastheadOrbEl = document.getElementById('mastheadOrb3D');
+    if (mastheadOrbEl) {
+      mastheadOrbEl.addEventListener('mouseenter', () => {
+        if (typeof window.triggerOrbLightningPulse === 'function') {
+          window.triggerOrbLightningPulse();
+        }
+      });
+    }
+
+    toggleTokenBtn.addEventListener('click', () => {
       if (codexModule.classList.contains('is-open')) {
         tokenOrb.triggerSpin();
       }
     });
+
+    const crossLayerNowBtn = document.getElementById('crossLayerNowBtn');
+    const landingHero = document.getElementById('top');
+    const workspaceEl = document.getElementById('workspace');
+
+    if (crossLayerNowBtn && workspaceEl) {
+      crossLayerNowBtn.addEventListener('click', () => {
+        landingHero.classList.remove('is-crossing');
+        void landingHero.offsetWidth;
+        landingHero.classList.add('is-crossing');
+        mastheadOrb.triggerSpin();
+        if (typeof window.triggerUniverseSurge === 'function') {
+          window.triggerUniverseSurge();
+        }
+
+        setTimeout(() => {
+          workspaceEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 220);
+      });
+    }
+
     const mistOrbs = [mastheadOrb, tokenOrb];
 
     window.addEventListener('resize', () => {
@@ -2051,231 +2430,216 @@ toggleTokenBtn.addEventListener('click', () => {
 
     requestAnimationFrame(animateMistOrbs);
 
-(function initMastheadShimmer() {
-  const masthead = document.querySelector('.masthead');
-  const shimmer = document.getElementById('mastheadShimmer');
-  const titleEl = document.getElementById('mastheadTitle');
-  if (!masthead || !shimmer || !titleEl) return;
+    /* ============================================================
+       4. MASTHEAD SHIMMER & RIGHT-TO-LEFT LETTER PULSE
+       ============================================================ */
+    (function initMastheadShimmer() {
+      const masthead = document.querySelector('.masthead');
+      const shimmer = document.getElementById('mastheadShimmer');
+      const titleEl = document.getElementById('mastheadTitle');
+      if (!masthead || !shimmer || !titleEl) return;
 
-  // Split title into individual letter spans, grouped by word so lines only break between words
-  const originalText = titleEl.textContent;
-  titleEl.textContent = '';
-  const letters = [];
-  originalText.split(' ').forEach((word, wi, words) => {
-    const w = document.createElement('span');
-    w.className = 'word';
-    for (const char of word) {
-      const span = document.createElement('span');
-      span.className = 'letter';
-      span.textContent = char;
-      w.appendChild(span);
-      letters.push(span);
-    }
-    titleEl.appendChild(w);
-    if (wi < words.length - 1) titleEl.appendChild(document.createTextNode(' '));
-  });
+      const originalText = titleEl.textContent;
+      titleEl.textContent = '';
+      const letters = [];
+      originalText.split(' ').forEach((word, wi, words) => {
+        const w = document.createElement('span');
+        w.className = 'word';
+        for (const char of word) {
+          const span = document.createElement('span');
+          span.className = 'letter';
+          span.textContent = char;
+          w.appendChild(span);
+          letters.push(span);
+        }
+        titleEl.appendChild(w);
+        if (wi < words.length - 1) titleEl.appendChild(document.createTextNode(' '));
+      });
 
-  // Timing (slower overall)
-  const PASS_MS = 3200;          // left → right shimmer duration
-  const LETTER_STEP_MS = 70;     // delay between each letter lighting
-  const LETTER_GLOW_MS = 420;    // how long each letter stays lit
-  const PAUSE_AFTER_SHIMMER = 900;
-  const PAUSE_AFTER_LETTERS = 1600;
-  const START_DELAY = 1400;
+      const PASS_MS = 3200;
+      const LETTER_STEP_MS = 70;
+      const LETTER_GLOW_MS = 420;
+      const PAUSE_AFTER_SHIMMER = 900;
+      const PAUSE_AFTER_LETTERS = 1600;
+      const START_DELAY = 1400;
 
-  const easeInOut = (t) =>
-    t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const easeInOut = (t) =>
+        t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
-  const BASE_W = 90;
-  const PEAK_W = 220;
+      const BASE_W = 90;
+      const PEAK_W = 220;
 
-  let phase = 'wait';
-  let phaseStart = performance.now() + START_DELAY;
-  let letterIndex = 0; // used during letter phase (counts from right)
+      let phase = 'wait';
+      let phaseStart = performance.now() + START_DELAY;
 
-  function setShimmer(progress) {
-    const rect = masthead.getBoundingClientRect();
-    const travel = rect.width + PEAK_W;
-    const midBoost = Math.sin(progress * Math.PI);
-    const width = BASE_W + (PEAK_W - BASE_W) * midBoost;
-    const opacity = 0.18 + midBoost * 0.72;
-    const x = -PEAK_W + progress * travel;
+      function setShimmer(progress) {
+        const rect = masthead.getBoundingClientRect();
+        const travel = rect.width + PEAK_W;
+        const midBoost = Math.sin(progress * Math.PI);
+        const width = BASE_W + (PEAK_W - BASE_W) * midBoost;
+        const opacity = 0.28 + midBoost * 0.72;
+        const x = -PEAK_W + progress * travel;
 
-    shimmer.style.width = width.toFixed(1) + 'px';
-    shimmer.style.opacity = opacity.toFixed(3);
-    shimmer.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
-  }
-
-  function hideShimmer() {
-    shimmer.style.opacity = '0';
-  }
-
-  function clearAllLetters() {
-    letters.forEach(l => l.classList.remove('is-lit'));
-  }
-
-  function step(now) {
-    requestAnimationFrame(step);
-    const elapsed = now - phaseStart;
-
-    // ── Initial wait ──
-    if (phase === 'wait') {
-      if (elapsed >= 0) {
-        phase = 'shimmer';
-        phaseStart = now;
+        shimmer.style.width = width.toFixed(1) + 'px';
+        shimmer.style.opacity = opacity.toFixed(3);
+        shimmer.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
       }
-      return;
-    }
 
-    // ── Left → right shimmer ──
-    if (phase === 'shimmer') {
-      const t = Math.min(1, elapsed / PASS_MS);
-      setShimmer(easeInOut(t));
-      if (t >= 1) {
-        hideShimmer();
-        phase = 'pauseAfterShimmer';
-        phaseStart = now;
+      function hideShimmer() {
+        shimmer.style.opacity = '0';
       }
-      return;
-    }
 
-    // ── Short pause after shimmer ──
-    if (phase === 'pauseAfterShimmer') {
-      if (elapsed >= PAUSE_AFTER_SHIMMER) {
-        clearAllLetters();
-        letterIndex = 0;
-        phase = 'letters';
-        phaseStart = now;
+      function clearAllLetters() {
+        letters.forEach(l => l.classList.remove('is-lit'));
       }
-      return;
-    }
 
-    // ── Letters light up one-by-one from RIGHT to LEFT ──
-    if (phase === 'letters') {
-      // Which letter should currently be lighting?
-      const total = letters.length;
-      const current = Math.floor(elapsed / LETTER_STEP_MS);
+      function step(now) {
+        requestAnimationFrame(step);
+        const elapsed = now - phaseStart;
 
-      // Light letters from the right end moving left
-      for (let i = 0; i < total; i++) {
-        // reverse index: rightmost letter is 0
-        const revIndex = total - 1 - i;
-        const letterStart = i * LETTER_STEP_MS;
-        const letterEnd = letterStart + LETTER_GLOW_MS;
+        if (phase === 'wait') {
+          if (elapsed >= 0) {
+            phase = 'shimmer';
+            phaseStart = now;
+          }
+          return;
+        }
 
-        if (elapsed >= letterStart && elapsed < letterEnd) {
-          letters[revIndex].classList.add('is-lit');
-        } else {
-          letters[revIndex].classList.remove('is-lit');
+        if (phase === 'shimmer') {
+          const t = Math.min(1, elapsed / PASS_MS);
+          setShimmer(easeInOut(t));
+          if (t >= 1) {
+            hideShimmer();
+            phase = 'pauseAfterShimmer';
+            phaseStart = now;
+          }
+          return;
+        }
+
+        if (phase === 'pauseAfterShimmer') {
+          if (elapsed >= PAUSE_AFTER_SHIMMER) {
+            clearAllLetters();
+            phase = 'letters';
+            phaseStart = now;
+          }
+          return;
+        }
+
+        if (phase === 'letters') {
+          const total = letters.length;
+          for (let i = 0; i < total; i++) {
+            const revIndex = total - 1 - i;
+            const letterStart = i * LETTER_STEP_MS;
+            const letterEnd = letterStart + LETTER_GLOW_MS;
+
+            if (elapsed >= letterStart && elapsed < letterEnd) {
+              letters[revIndex].classList.add('is-lit');
+            } else {
+              letters[revIndex].classList.remove('is-lit');
+            }
+          }
+
+          const totalLetterTime = (total - 1) * LETTER_STEP_MS + LETTER_GLOW_MS + 200;
+          if (elapsed >= totalLetterTime) {
+            clearAllLetters();
+            phase = 'pauseAfterLetters';
+            phaseStart = now;
+          }
+          return;
+        }
+
+        if (phase === 'pauseAfterLetters') {
+          if (elapsed >= PAUSE_AFTER_LETTERS) {
+            phase = 'shimmer';
+            phaseStart = now;
+          }
         }
       }
 
-      // Finished when the leftmost letter has finished glowing
-      const totalLetterTime = (total - 1) * LETTER_STEP_MS + LETTER_GLOW_MS + 200;
-      if (elapsed >= totalLetterTime) {
-        clearAllLetters();
-        phase = 'pauseAfterLetters';
-        phaseStart = now;
-      }
-      return;
-    }
+      requestAnimationFrame(step);
+    })();
 
-    // ── Pause, then restart ──
-    if (phase === 'pauseAfterLetters') {
-      if (elapsed >= PAUSE_AFTER_LETTERS) {
-        phase = 'shimmer';
-        phaseStart = now;
-      }
-    }
-  }
-
-  requestAnimationFrame(step);
-})();
-
-  
-  // ---- Discussion & Peer Notes (Giscus) ----
-  // Fill repoId and categoryId from giscus.app. While either is empty, the panel stays hidden.
-  (function () {
-    var G = {
-      repo: 'JV7T9/Cross-Layer-Translation',
-      repoId: 'R_kgDOV_CcAw',
-      category: 'Peer Notes',
-      categoryId: 'DIC_kwDOV_CcA84DMMa5'
-    };
-    var section = document.getElementById('peer-notes');
-    if (!section || !G.repoId || !G.categoryId) return;
-    section.hidden = false;
-
-    var thread = document.getElementById('pnThread');
-    var meta = document.getElementById('pnMeta');
-    var pills = Array.prototype.slice.call(section.querySelectorAll('.pn-pill'));
-    var trigger = section.querySelector('.accordion-trigger');
-    var current = pills[0].getAttribute('data-term');
-    var mounted = false;
-
-    function frame() { return thread.querySelector('iframe.giscus-frame'); }
-
-    function mount(term) {
-      var s = document.createElement('script');
-      s.src = 'https://giscus.app/client.js';
-      s.async = true;
-      s.crossOrigin = 'anonymous';
-      var attrs = {
-        'data-repo': G.repo, 'data-repo-id': G.repoId,
-        'data-category': G.category, 'data-category-id': G.categoryId,
-        'data-mapping': 'specific', 'data-term': term, 'data-strict': '0',
-        'data-reactions-enabled': '1', 'data-emit-metadata': '1',
-        'data-input-position': 'top', 'data-theme': 'transparent_dark',
-        'data-lang': 'en', 'data-loading': 'lazy'
+    /* ============================================================
+       5. DISCUSSION & PEER NOTES (GISCUS)
+       ============================================================ */
+    (function () {
+      var G = {
+        repo: 'JV7T9/Cross-Layer-Translation',
+        repoId: 'R_kgDOV_CcAw',
+        category: 'Peer Notes',
+        categoryId: 'DIC_kwDOV_CcA84DMMa5'
       };
-      Object.keys(attrs).forEach(function (k) { s.setAttribute(k, attrs[k]); });
-      thread.appendChild(s);
-      mounted = true;
-      meta.textContent = 'Loading notes…';
-    }
+      var section = document.getElementById('peer-notes');
+      if (!section || !G.repoId || !G.categoryId) return;
+      section.hidden = false;
 
-    function show(term) {
-      current = term;
-      Array.prototype.forEach.call(section.querySelectorAll('.pn-tone'), function (t) { t.hidden = t.getAttribute('data-for') !== term; });
-      pills.forEach(function (p) { p.setAttribute('aria-pressed', p.getAttribute('data-term') === term ? 'true' : 'false'); });
-      var f = frame();
-      if (f) {
+      var thread = document.getElementById('pnThread');
+      var meta = document.getElementById('pnMeta');
+      var pills = Array.prototype.slice.call(section.querySelectorAll('.pn-pill'));
+      var trigger = section.querySelector('.accordion-trigger');
+      var current = pills[0].getAttribute('data-term');
+      var mounted = false;
+
+      function frame() { return thread.querySelector('iframe.giscus-frame'); }
+
+      function mount(term) {
+        var s = document.createElement('script');
+        s.src = 'https://giscus.app/client.js';
+        s.async = true;
+        s.crossOrigin = 'anonymous';
+        var attrs = {
+          'data-repo': G.repo, 'data-repo-id': G.repoId,
+          'data-category': G.category, 'data-category-id': G.categoryId,
+          'data-mapping': 'specific', 'data-term': term, 'data-strict': '0',
+          'data-reactions-enabled': '1', 'data-emit-metadata': '1',
+          'data-input-position': 'top', 'data-theme': 'transparent_dark',
+          'data-lang': 'en', 'data-loading': 'lazy'
+        };
+        Object.keys(attrs).forEach(function (k) { s.setAttribute(k, attrs[k]); });
+        thread.appendChild(s);
+        mounted = true;
         meta.textContent = 'Loading notes…';
-        f.contentWindow.postMessage({ giscus: { setConfig: { term: term } } }, 'https://giscus.app');
-      } else if (!mounted) {
-        mount(term);
       }
-    }
 
-    pills.forEach(function (p) {
-      p.addEventListener('click', function () { show(p.getAttribute('data-term')); });
-    });
-
-    // load the thread the first time the panel is opened
-    trigger.addEventListener('click', function () {
-      if (section.classList.contains('is-open') && !mounted) mount(current);
-    });
-
-    window.addEventListener('message', function (e) {
-      if (e.origin !== 'https://giscus.app') return;
-      var d = e.data && e.data.giscus;
-      if (!d) return;
-      if (d.error) {
-        meta.textContent = /not found/i.test(String(d.error))
-          ? 'No notes yet. Be the first to write one.'
-          : 'Notes are unavailable right now. Please try again later.';
-        return;
+      function show(term) {
+        current = term;
+        Array.prototype.forEach.call(section.querySelectorAll('.pn-tone'), function (t) { t.hidden = t.getAttribute('data-for') !== term; });
+        pills.forEach(function (p) { p.setAttribute('aria-pressed', p.getAttribute('data-term') === term ? 'true' : 'false'); });
+        var f = frame();
+        if (f) {
+          meta.textContent = 'Loading notes…';
+          f.contentWindow.postMessage({ giscus: { setConfig: { term: term } } }, 'https://giscus.app');
+        } else if (!mounted) {
+          mount(term);
+        }
       }
-      if (d.discussion) {
-        var n = d.discussion.totalCommentCount;
-        meta.textContent = n === 1 ? '1 note in this topic' : n + ' notes in this topic';
-      } else if (meta.textContent === 'Loading notes\u2026') {
-        // the comment box has rendered; there is no thread for this topic yet
-        meta.textContent = 'No notes yet. Be the first to write one.';
-      }
-    });
-  })();
+
+      pills.forEach(function (p) {
+        p.addEventListener('click', function () { show(p.getAttribute('data-term')); });
+      });
+
+      trigger.addEventListener('click', function () {
+        if (section.classList.contains('is-open') && !mounted) mount(current);
+      });
+
+      window.addEventListener('message', function (e) {
+        if (e.origin !== 'https://giscus.app') return;
+        var d = e.data && e.data.giscus;
+        if (!d) return;
+        if (d.error) {
+          meta.textContent = /not found/i.test(String(d.error))
+            ? 'No notes yet. Be the first to write one.'
+            : 'Notes are unavailable right now. Please try again later.';
+          return;
+        }
+        if (d.discussion) {
+          var n = d.discussion.totalCommentCount;
+          meta.textContent = n === 1 ? '1 note in this topic' : n + ' notes in this topic';
+        } else if (meta.textContent === 'Loading notes\u2026') {
+          meta.textContent = 'No notes yet. Be the first to write one.';
+        }
+      });
+    })();
   </script>
-
 </body>
 </html>
